@@ -1,0 +1,940 @@
+/* === Reset & Base === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green-dark: #4a7a4a;
+  --green-mid: #5b8c5a;
+  --green-light: #8ebb8e;
+  --green-bg: #e8f5e1;
+  --green-pale: #f0f8ec;
+  --green-sage: #73966a;
+  --green-sage-light: #d7e7d0;
+  --green-sage-border: #b8cfaf;
+  --green-sage-text: #587350;
+  --gold: #f0c97b;
+  --gold-dark: #d4a843;
+  --warm-white: #fffdf5;
+  --card-bg: #ffffff;
+  --text: #3a3a3a;
+  --text-light: #6b6b6b;
+  --border: #c5d9a4;
+  --border-light: #dde9cc;
+  --danger: #e06060;
+  --danger-light: #f8e0e0;
+  --dawn: #71cee0;
+  --day: #7ec0fa;
+  --dusk: #e79e75;
+  --night: #b5a1e6;
+  --weather: #7a92f4;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+html {
+  font-size: 14px;
+  zoom: 1.25;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--green-bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(139,195,74,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(76,175,80,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 60% 80%, rgba(205,220,57,0.05) 0%, transparent 50%);
+}
+
+/* === Header === */
+.app-header {
+  background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 100%);
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.title-icon {
+  font-size: 1.6rem;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.room-config {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.room-config label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.room-config input[type="number"] {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.room-config input[type="number"]:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.25);
+}
+
+.io-controls {
+  display: flex;
+  gap: 6px;
+}
+
+/* === Buttons === */
+.btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #3a3a3a;
+}
+.btn-primary:hover {
+  background: var(--gold-dark);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.btn-danger {
+  background: rgba(224,96,96,0.8);
+  color: #fff;
+}
+.btn-danger:hover {
+  background: var(--danger);
+}
+
+/* === Main Layout === */
+.app-main {
+  display: flex;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+/* === Pokemon Pool (Left) === */
+.pool-panel {
+  width: 380px;
+  min-width: 320px;
+  background: var(--warm-white);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pool-header {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--green-pale);
+}
+
+.pool-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.pool-stats {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  background: var(--green-bg);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+/* === Filters === */
+.filter-bar {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--green-pale);
+}
+
+.filter-input {
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 2px rgba(91,140,90,0.15);
+}
+
+.filter-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  background: #fff;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--green-mid);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--green-mid);
+}
+
+/* === Pokemon List === */
+.pokemon-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pokemon-list::-webkit-scrollbar {
+  width: 6px;
+}
+.pokemon-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pokemon-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* === Pokemon Card === */
+.pokemon-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: grab;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.pokemon-card:hover {
+  border-color: var(--green-mid);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.pokemon-card.assigned {
+  opacity: 0.5;
+  background: #f5f5f0;
+}
+
+.pokemon-card.assigned:hover {
+  opacity: 0.75;
+}
+
+.pokemon-card.pokedex-registered {
+  border-color: #d8c06b;
+  background: linear-gradient(135deg, #fffef8 0%, #fff7d8 100%);
+  box-shadow: inset 0 0 0 1px rgba(240, 201, 123, 0.18);
+}
+
+.pokemon-card.dragging {
+  opacity: 0.6;
+  transform: scale(1.02);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Sprite */
+.card-sprite {
+  width: 48px;
+  height: 48px;
+  background-image: url("../assets/sprite_home.webp");
+  background-repeat: no-repeat;
+  background-size: calc(40 * 48px) auto;
+  flex-shrink: 0;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  border-radius: 8px;
+  background-color: var(--green-pale);
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.card-number {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.card-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Inline specialty tags (always visible) */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+}
+
+.tag-specialty {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.tag-specialty img {
+  width: 14px;
+  height: 14px;
+}
+
+.tag-event {
+  background: linear-gradient(135deg, #e8d0f0, #d4b8e8);
+  color: #6a1b9a;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.tag-room {
+  background: var(--green-bg);
+  color: var(--green-dark);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.pokedex-btn {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: #fff1cf;
+  color: #9a7118;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokedex-btn:hover {
+  background: #f8df9c;
+  color: #7b5b14;
+}
+
+.pokedex-btn.checked {
+  background: linear-gradient(135deg, var(--gold), #e3b04c);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(212, 168, 67, 0.28);
+}
+
+.pokemon-card.event {
+  border-left: 3px solid #b388d9;
+}
+
+.room-card.event {
+  border-left: 3px solid #b388d9;
+}
+
+.event-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b388d9;
+  flex-shrink: 0;
+}
+
+/* === Click Tooltip (fixed position, not clipped) === */
+.card-tooltip {
+  display: none;
+  position: fixed;
+  z-index: 500;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  padding: 12px 14px;
+  width: 280px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.card-tooltip.active {
+  display: block;
+}
+
+.tooltip-section {
+  margin-bottom: 8px;
+}
+
+.tooltip-section:last-child {
+  margin-bottom: 0;
+}
+
+.tooltip-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Location items in tooltip */
+.tooltip-locations {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tooltip-loc-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.tooltip-loc-item:hover {
+  background: var(--green-bg);
+}
+
+.tooltip-loc-item img {
+  width: 45px;
+  height: 30px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--green-bg);
+  flex-shrink: 0;
+}
+
+.tooltip-loc-item span {
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+/* Time/Weather in tooltip - icon-based */
+.tooltip-time-weather {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tooltip-tw-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+.tooltip-tw-item img {
+  width: 20px;
+  height: 20px;
+}
+
+.tooltip-tw-item.active {
+  border-radius: 6px;
+}
+
+.tooltip-tw-item.inactive {
+  opacity: 0.3;
+}
+
+/* === Image Lightbox === */
+.lightbox-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox-overlay.active {
+  display: flex;
+}
+
+.lightbox-overlay img {
+  max-width: 80vw;
+  max-height: 80vh;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  object-fit: contain;
+  background: var(--warm-white);
+  padding: 8px;
+}
+
+.lightbox-title {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 1rem;
+  background: rgba(0,0,0,0.5);
+  padding: 6px 16px;
+  border-radius: 8px;
+}
+
+/* === Rooms Area (Right) === */
+.rooms-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.rooms-area::-webkit-scrollbar {
+  width: 8px;
+}
+.rooms-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rooms-area::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* === Room Panel === */
+.room-panel {
+  background: var(--warm-white);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+}
+
+.room-panel.drag-over {
+  border-color: var(--green-mid);
+  background: var(--green-pale);
+  box-shadow: 0 0 0 3px rgba(91,140,90,0.15);
+}
+
+.room-panel.room-full {
+  border-color: var(--danger);
+  border-style: solid;
+}
+
+.room-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--green-pale);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.room-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.room-header-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.room-header-tags .tag-specialty {
+  font-size: 0.68rem;
+}
+
+.room-header-tags .tag-specialty img {
+  width: 13px;
+  height: 13px;
+}
+
+.spec-count {
+  background: rgba(230, 81, 0, 0.15);
+  color: #e65100;
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 0 4px;
+  border-radius: 6px;
+  margin-left: 2px;
+}
+
+.room-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.room-capacity {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.capacity-bar {
+  height: 4px;
+  background: var(--border-light);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 14px;
+}
+
+.capacity-fill {
+  height: 100%;
+  background: var(--green-mid);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.capacity-fill.full {
+  background: var(--danger);
+}
+
+.room-body {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 80px;
+}
+
+.room-empty-hint {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--border);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* Room card (compact) */
+.room-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: grab;
+  transition: all 0.15s;
+}
+
+.room-card:hover {
+  border-color: var(--green-mid);
+  box-shadow: var(--shadow);
+}
+
+.room-card .card-sprite {
+  width: 36px;
+  height: 36px;
+  background-image: url("../assets/sprite_home.webp");
+  background-repeat: no-repeat;
+  background-size: calc(40 * 36px) auto;
+}
+
+.room-card .card-name {
+  font-size: 0.8rem;
+  flex: 1;
+}
+
+.room-card .card-number {
+  font-size: 0.65rem;
+}
+
+.room-card .card-tags {
+  gap: 2px;
+}
+
+.room-card .tag {
+  font-size: 0.6rem;
+  padding: 0px 4px;
+}
+
+.room-card .tag-specialty img {
+  width: 12px;
+  height: 12px;
+}
+
+.room-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.remove-btn {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--danger-light);
+  color: var(--danger);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.remove-btn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Check-in button */
+.checkin-btn {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--green-bg);
+  color: var(--green-mid);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.checkin-btn:hover {
+  background: var(--green-mid);
+  color: #fff;
+}
+
+.checkin-btn.checked {
+  background: var(--green-mid);
+  color: #fff;
+}
+
+.room-card.checked-in {
+  background: var(--green-pale);
+  border-color: var(--green-light);
+}
+
+.room-card.pokedex-registered {
+  border-color: #d8c06b;
+  box-shadow: inset 0 0 0 1px rgba(240, 201, 123, 0.22);
+}
+
+.room-card.checked-in.pokedex-registered {
+  border-color: var(--green-light);
+  box-shadow: inset 0 0 0 1px rgba(240, 201, 123, 0.2);
+}
+
+
+/* === Cloud Status === */
+.cloud-status {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  z-index: 200;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+}
+
+.cloud-connected {
+  background: var(--green-mid);
+  color: #fff;
+}
+
+.cloud-pending {
+  background: var(--gold);
+  color: #3a3a3a;
+}
+
+.cloud-error {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    position: static;
+  }
+
+  .app-main {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pool-panel {
+    width: 100%;
+    min-width: 0;
+    max-height: 50vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rooms-area {
+    overflow: visible;
+  }
+
+  .rooms-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .room-config {
+    flex-wrap: wrap;
+  }
+
+  .header-controls {
+    width: 100%;
+  }
+
+  .io-controls {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .io-controls .btn {
+    flex: 1;
+  }
+
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
